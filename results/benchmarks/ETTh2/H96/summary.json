@@ -1,0 +1,225 @@
+{
+  "dataset": "ETTh2",
+  "horizon": 96,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "param_count": 4674049,
+  "model_size_mb": 18.345775604248047,
+  "metrics": {
+    "pred_loss": {
+      "mean": 1.3248203961799543,
+      "std": 0.016774814109416655
+    },
+    "rate": {
+      "mean": 0.13063472900022235,
+      "std": 0.026032956536956624
+    },
+    "recon": {
+      "mean": 0.9257473807988895,
+      "std": 0.030528179448460577
+    },
+    "mse": {
+      "mean": 0.839736811299291,
+      "std": 0.02048039074052845
+    },
+    "mae": {
+      "mean": 0.7121691945940256,
+      "std": 0.010730012809001098
+    },
+    "nll": {
+      "mean": 1.3248203961799543,
+      "std": 0.016774814109416655
+    },
+    "crps": {
+      "mean": 0.5077035464346409,
+      "std": 0.007043181038876347
+    },
+    "inst": {
+      "mean": 0.08063564664270316,
+      "std": 0.026031977708491992
+    },
+    "prefix": {
+      "mean": 0.06256905248543868,
+      "std": 0.025413264729685806
+    },
+    "innovation": {
+      "mean": 0.9376598431004418,
+      "std": 0.002725856892299832
+    }
+  },
+  "lambda": {
+    "inst": {
+      "mean": 0.550442056668301,
+      "std": 0.10270164376540106,
+      "per_seed": [
+        0.4054102335125209,
+        0.6297232585027803,
+        0.616192677989602
+      ]
+    },
+    "prefix": {
+      "mean": 0.5263030426949263,
+      "std": 0.08405745150107913,
+      "per_seed": [
+        0.407673875130713,
+        0.5922375344485049,
+        0.578997718505561
+      ]
+    }
+  },
+  "resources": {
+    "throughput": {
+      "mean": 3.16735055338676,
+      "std": 0.008090667667263948
+    },
+    "latency_ms": {
+      "mean": 9638.243350311595,
+      "std": 35.652420494602836
+    },
+    "peak_mem_gb": {
+      "mean": 6.971260229746501,
+      "std": 1.798265536464812e-05
+    },
+    "epoch_time_s": {
+      "mean": 3163.8636457963244,
+      "std": 8.067239522573766
+    }
+  },
+  "robustness": {
+    "gaussian": {
+      "mse": {
+        "mean": 0.941768009836475,
+        "std": 0.04137507547018024
+      },
+      "degradation": {
+        "mean": 0.12108053915295756,
+        "std": 0.02785687017069443
+      },
+      "nll": {
+        "mean": 1.3962982499765024,
+        "std": 0.031027893939767456
+      },
+      "crps": {
+        "mean": 0.5422159503731462,
+        "std": 0.013815823388864739
+      }
+    },
+    "impulse": {
+      "mse": {
+        "mean": 0.8828332644576827,
+        "std": 0.026875871835186145
+      },
+      "degradation": {
+        "mean": 0.05118544719257473,
+        "std": 0.008735923692054422
+      },
+      "nll": {
+        "mean": 1.3536082365446622,
+        "std": 0.021192802570895453
+      },
+      "crps": {
+        "mean": 0.5220567413295308,
+        "std": 0.008469566367272502
+      }
+    },
+    "spurious": {
+      "mse": {
+        "mean": 1.3064073142078187,
+        "std": 0.11472767742561123
+      },
+      "degradation": {
+        "mean": 0.5533338841244658,
+        "std": 0.10076857810390863
+      },
+      "nll": {
+        "mean": 1.6689593063460455,
+        "std": 0.0796738216463954
+      },
+      "crps": {
+        "mean": 0.6552727484247751,
+        "std": 0.03415003972548336
+      }
+    },
+    "missing": {
+      "mse": {
+        "mean": 0.8433867385610938,
+        "std": 0.03024302097306118
+      },
+      "degradation": {
+        "mean": 0.004087991053185492,
+        "std": 0.013986503314990302
+      },
+      "nll": {
+        "mean": 1.3289677600065868,
+        "std": 0.023612520258876425
+      },
+      "crps": {
+        "mean": 0.5085106211610966,
+        "std": 0.010470106935656802
+      }
+    }
+  },
+  "config": {
+    "model": {
+      "d_model": 256,
+      "d_state": 64,
+      "gate_hidden": 128,
+      "dropout": 0.1,
+      "min_dt": 0.001,
+      "max_dt": 1.0,
+      "feedback_delta": 0.2,
+      "feedback_matrix": 0.2,
+      "feedback_beta_norm": 0.05,
+      "feedback_kappa": 5.0,
+      "delta_bins": 16,
+      "innovation_kernel": 5,
+      "innovation_penalty": 0.0001,
+      "spectral_radius": 0.999
+    },
+    "training": {
+      "batch_size": 32,
+      "max_epochs": 50,
+      "patience": 5,
+      "grad_clip": 1.0,
+      "scoring": "nll",
+      "recon_weight": 0.1,
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.0002,
+        "weight_decay": 0.01
+      },
+      "rate_budget": 0.05,
+      "rate_budget_inst": 0.05,
+      "rate_budget_prefix": 0.08,
+      "dual_step": 0.01,
+      "dual_step_inst": 0.01,
+      "dual_step_prefix": 0.01,
+      "initial_lambda": 0.0,
+      "initial_lambda_inst": 0.0,
+      "initial_lambda_prefix": 0.0,
+      "early_stop_delta": 0.0
+    },
+    "data": {
+      "data_path": "data/ETT-small",
+      "dataset_type": "ETT",
+      "seq_len": 336,
+      "enc_in": 7,
+      "split": {
+        "train": 0.6,
+        "val": 0.2,
+        "test": 0.2
+      },
+      "missing": {
+        "forward_fill": true,
+        "back_fill": true,
+        "indicator": true
+      },
+      "detrend": false,
+      "num_workers": 4,
+      "dataset": "ETTh2"
+    }
+  }
+}
